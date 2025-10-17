@@ -1,0 +1,170 @@
+<!--
+DogGames - Merch Website (single-file)
+Created for deployment to Vercel. Paste this into an index.html file in a GitHub repo and import the repo into Vercel to deploy.
+
+Deployment steps (quick):
+1. Create a new GitHub repository (public or private). In the GitHub web UI, click Add file → Create new file and name it `index.html`.
+2. Paste the contents of this file into the GitHub editor and commit.
+3. Go to https://vercel.com, sign in, click "New Project" → "Import Git Repository", choose the repo you created, and deploy. Vercel will publish a live URL like `https://your-repo.vercel.app`.
+
+How to edit later:
+- Edit the repo files via GitHub web editor or use an online editor (Replit/StackBlitz) and push updates to the repo. Vercel auto-deploys on each commit.
+
+Replace product images and "Buy" links with your real store links (e.g., Printful, Shopify, Etsy, PayPal buy links, etc.).
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DogGames Merch — Official Store</title>
+  <meta name="description" content="DogGames merch — shirts, hoodies, pillows. Gamer-style designs. Contact: natethegreatisawesome64@gmail.com" />
+  <style>
+    :root{--bg:#0b0f17;--card:#0f1623;--muted:#9aa6c1;--accent:#6ee7b7}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#05060a 0%,var(--bg) 100%);color:#e6eef8;-webkit-font-smoothing:antialiased}
+    header{padding:28px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:20px}
+    h1{margin:0;font-size:20px}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px}
+    .container{max-width:1100px;margin:0 auto;padding:12px}
+    .hero{display:flex;flex-direction:column;gap:16px;background:linear-gradient(90deg,rgba(109,40,217,0.06),transparent);padding:28px;border-radius:14px}
+    .hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+    .tag{color:var(--accent);font-weight:700}
+    .desc{color:var(--muted);max-width:720px}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .thumb{height:200px;border-radius:10px;background-size:cover;background-position:center;margin-bottom:12px}
+    .pname{font-weight:700;margin:0 0 6px 0}
+    .price{color:var(--accent);font-weight:700}
+    .actions{display:flex;gap:10px;margin-top:10px}
+    .btn{padding:10px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-buy{background:linear-gradient(90deg,#06b6d4,#6ee7b7);color:#03121a}
+    .btn-link{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.03)}
+    footer{margin-top:28px;padding:20px 10px;color:var(--muted);text-align:center}
+    .grid-meta{display:flex;gap:12px;flex-wrap:wrap}
+    .email{color:var(--accent);text-decoration:none}
+    /* small tweaks */
+    @media (min-width:720px){h1{font-size:28px}}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="brand">
+      <div class="logo">DG</div>
+      <div>
+        <h1>DogGames Merch</h1>
+        <div style="color:var(--muted);font-size:13px">Gamer-style shirts, hoodies, and pillows</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="tag">Official DogGames Store</div>
+          <h2 style="margin-top:6px">Level up your setup with DogGames merch</h2>
+          <p class="desc">Welcome to the DogGames official merch store. Clean gamer-themed apparel and comfy pillows made for players. Click a product to see details or use the Buy link to go to the checkout page.</p>
+        </div>
+        <div style="min-width:220px;text-align:right;color:var(--muted)">
+          <div style="font-weight:700">Got questions?</div>
+          <div style="margin-top:6px">Email us: <a class="email" href="mailto:natethegreatisawesome64@gmail.com">natethegreatisawesome64@gmail.com</a></div>
+        </div>
+      </div>
+
+      <div id="products" class="products" aria-live="polite">
+        <!-- Product 1: Shirt -->
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://picsum.photos/seed/doggames-shirt/800/600')" role="img" aria-label="DogGames shirt preview"></div>
+          <h3 class="pname">DogGames Tee</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="price">$24.99</div><div style="color:var(--muted);font-size:13px">Soft cotton</div></div>
+          <p style="color:var(--muted);font-size:14px;margin-top:10px">Gamer-cut tee with DogGames logo. Available in sizes S–XXL.</p>
+          <div class="actions">
+            <a class="btn btn-buy" href="#" onclick="openLink(event,'https://example.com/your-shirt-link')">Buy</a>
+            <a class="btn btn-link" href="#" onclick="showDetails(event,'DogGames Tee', 'Shirt - soft cotton. Sizes S-XXL. Price: $24.99', 'https://picsum.photos/seed/doggames-shirt/1200/800')">Details</a>
+          </div>
+        </article>
+
+        <!-- Product 2: Hoodie -->
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://picsum.photos/seed/doggames-hoodie/800/600')" role="img" aria-label="DogGames hoodie preview"></div>
+          <h3 class="pname">DogGames Hoodie</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="price">$44.99</div><div style="color:var(--muted);font-size:13px">Cozy & warm</div></div>
+          <p style="color:var(--muted);font-size:14px;margin-top:10px">A comfy hoodie with a crisp DogGames patch. Perfect for streams and chill sessions.</p>
+          <div class="actions">
+            <a class="btn btn-buy" href="#" onclick="openLink(event,'https://example.com/your-hoodie-link')">Buy</a>
+            <a class="btn btn-link" href="#" onclick="showDetails(event,'DogGames Hoodie', 'Hoodie - warm & soft. Sizes S-XXL. Price: $44.99', 'https://picsum.photos/seed/doggames-hoodie/1200/800')">Details</a>
+          </div>
+        </article>
+
+        <!-- Product 3: Pillow -->
+        <article class="card">
+          <div class="thumb" style="background-image:url('https://picsum.photos/seed/doggames-pillow/800/600')" role="img" aria-label="DogGames pillow preview"></div>
+          <h3 class="pname">DogGames Pillow</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center"><div class="price">$29.99</div><div style="color:var(--muted);font-size:13px">Plush</div></div>
+          <p style="color:var(--muted);font-size:14px;margin-top:10px">Decorative gamer pillow — great for streaming chairs and couches.</p>
+          <div class="actions">
+            <a class="btn btn-buy" href="#" onclick="openLink(event,'https://example.com/your-pillow-link')">Buy</a>
+            <a class="btn btn-link" href="#" onclick="showDetails(event,'DogGames Pillow', 'Pillow - plush cover, 16x16". Price: $29.99', 'https://picsum.photos/seed/doggames-pillow/1200/800')">Details</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Lightweight modal for details -->
+    <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.6);align-items:center;justify-content:center;padding:20px">
+      <div style="max-width:820px;width:100%;background:var(--card);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);color:#e9f3ff">
+        <button onclick="closeModal()" style="float:right;background:transparent;border:0;color:var(--muted);font-weight:700;cursor:pointer">Close</button>
+        <h3 id="modal-title" style="margin-top:4px"></h3>
+        <img id="modal-img" src="" alt="" style="width:100%;border-radius:8px;margin-top:12px;max-height:420px;object-fit:cover" />
+        <p id="modal-desc" style="color:var(--muted);margin-top:12px"></p>
+      </div>
+    </div>
+
+    <section id="about" style="margin-top:24px">
+      <div class="card">
+        <h3 style="margin-top:0">About DogGames</h3>
+        <p style="color:var(--muted)">DogGames is a gamer community and channel focused on fun gameplay and creative content. This store features limited designs made for fans and creators. Designs are printed on demand — product fulfillment is handled by our store partner (replace Buy links with your real store's URLs).</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <div class="card">
+        <h3 style="margin-top:0">Contact</h3>
+        <p style="color:var(--muted)">For questions, collabs, or wholesale inquiries, email us at <a class="email" href="mailto:natethegreatisawesome64@gmail.com">natethegreatisawesome64@gmail.com</a>. You can also reply to this address for order-related questions.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="grid-meta">© <strong>DogGames</strong> — Built for players. Made with ♡</div>
+    </div>
+  </footer>
+
+  <script>
+    function openLink(e, url){
+      e.preventDefault();
+      // Opens in a new tab - replace these URLs with your real store links
+      window.open(url, '_blank');
+    }
+    function showDetails(e,title,desc,img){
+      e.preventDefault();
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal-img').src = img;
+      document.getElementById('modal').style.display = 'flex';
+    }
+    function closeModal(){document.getElementById('modal').style.display='none'}
+  </script>
+</body>
+</html>
